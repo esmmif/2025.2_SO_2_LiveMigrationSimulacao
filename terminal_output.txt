@@ -1,32 +1,75 @@
-(venv) PS D:\IFCE\2025.2_SO\LiveMigrationSimulation> python main.py 
+>>> INICIANDO SIMULAÇÃO DE MIGRAÇÃO VIVA <<<
 
->>> SIMULAÇÃO DE LIVE MIGRATION <<<
-[Hardware] Host Host-A iniciado. Total Páginas: 32768
-[Hardware] Host Host-B iniciado. Total Páginas: 32768
-[VM] Database-Server criada. Memória: 16 MB (4096 páginas).
-[Hipervisor @ Host-A] Registrando VM Database-Server [ATIVO]...     
 
-[Workload] Aquecendo caches...
+############################################################
+CASO DE TESTE 1: Workload Leve / Rede Rápida
+Configuração: Workload=2 escritas/ciclo | Rede=200 pgs/ciclo
+############################################################
 
-============================================================        
-INICIANDO LIVE MIGRATION: Database-Server
-Origem: Host-A | Destino: Host-B
-============================================================        
+[Hardware] Host Host-Origem iniciado. Total Páginas: 16384
+[Hardware] Host Host-Destino iniciado. Total Páginas: 16384
+[VM] App-Server criada. Memória: 8 MB (2048 páginas).
+[Hipervisor @ Host-Origem] Registrando VM App-Server [ATIVO]...
+[Setup] Aquecendo memória da VM...
+
+============================================================
+INICIANDO LIVE MIGRATION: App-Server   
+Origem: Host-Origem | Destino: Host-Destino
+============================================================
 [Fase 1] Reservando recursos no destino (Handshake)...
-[Hipervisor @ Host-B] Registrando VM Database-Server [PASSIVO (Reserva)]...
+[Hipervisor @ Host-Destino] Registrando VM App-Server [PASSIVO (Reserva)]...  
 [Fase 2] Bulk Copy & Ativação do Dirty Tracking...
-[Hipervisor @ Host-A] ATIVANDO Dirty Tracking (Write-Protect) na VM Database-Server.
-[Fase 3 - Iter 1] Páginas modificadas (Dirty): 676
-[Fase 3 - Iter 2] Páginas modificadas (Dirty): 117
-[Fase 3 - Iter 3] Páginas modificadas (Dirty): 17
-[Fase 3 - Iter 4] Páginas modificadas (Dirty): 0
+[Hipervisor @ Host-Origem] ATIVANDO Dirty Tracking (Write-Protect) na VM App-Server.
+[Fase 3 - Iter 1] Páginas modificadas (Dirty): 20
+[Fase 3 - Iter 2] Páginas modificadas (Dirty): 0
+   -> Convergência atingida (<= 10).   
+[Fase 4] Stop-and-Copy (Downtime)...   
+   -> Enviando últimas 0 páginas.      
+   -> VM retomada no Host-Destino.     
+[Hipervisor @ Host-Origem] VM App-Server removida.
+
+============================================================
+MIGRAÇÃO FINALIZADA. Downtime: 0.56ms. Total Iterações: 2
+============================================================
+>> Resultado: VM migrada com sucesso para Host-Destino
+
+############################################################
+CASO DE TESTE 2: Workload Pesado / Rede Lenta
+Configuração: Workload=50 escritas/ciclo | Rede=50 pgs/ciclo
+Dirty): 974
+[Fase 3 - Iter 2] Páginas modificadas (Dirty): 503
+[Fase 3 - Iter 3] Páginas modificadas (Dirty): 305
+[Fase 3 - Iter 4] Páginas modificadas (Dirty): 175
+[Fase 3 - Iter 5] Páginas modificadas (Dirty): 91
+[Fase 3 - Iter 6] Páginas modificadas (Dirty): 29
+[Fase 3 - Iter 7] Páginas modificadas (Dirty): 0
    -> Convergência atingida (<= 10).
 [Fase 4] Stop-and-Copy (Downtime)...
    -> Enviando últimas 0 páginas.
-   -> VM retomada no Host-B.
-[Hipervisor @ Host-A] VM Database-Server removida.
+   -> VM retomada no Host-Destino.
+[Hipervisor @ Host-Origem] VM App-Server removida.
 
-============================================================        
-MIGRAÇÃO FINALIZADA. Downtime: 0.00ms. Iterações: 4
-============================================================        
-(venv) PS D:\IFCE\2025.2_SO\LiveMigrationSimulation> 
+============================================================
+MIGRAÇÃO FINALIZADA. Downtime: 0.00ms. Total Iterações: 7
+============================================================
+>> Resultado: VM migrada com sucesso para Host-Destino
+
+============================================================
+RESUMO DOS RESULTADOS
+============================================================
+[
+    {
+        "downtime": 0.5593299865722656,
+        "iteracoes": 2,
+        "cenario": "Workload Leve / Rede R\u00e1pida",
+        "sucesso": true
+    },
+    {
+        "downtime": 0.0,
+        "iteracoes": 7,
+        "cenario": "Workload Pesado / Rede Lenta",
+        "sucesso": true
+    }
+]
+
+Arquivo 'relatorio_testes.json' salvo com sucesso.

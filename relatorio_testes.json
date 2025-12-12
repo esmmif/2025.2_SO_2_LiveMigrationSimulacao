@@ -1,0 +1,14 @@
+[
+    {
+        "downtime": 0.0,
+        "iteracoes": 2,
+        "cenario": "Workload Leve / Rede R\u00e1pida",
+        "sucesso": true
+    },
+    {
+        "downtime": 0.0,
+        "iteracoes": 8,
+        "cenario": "Workload Pesado / Rede Lenta",
+        "sucesso": true
+    }
+]
