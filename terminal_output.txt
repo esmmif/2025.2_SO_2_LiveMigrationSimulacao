@@ -37,12 +37,12 @@ MIGRAÇÃO FINALIZADA. Downtime: 0.56ms. Total Iterações: 2
 CASO DE TESTE 2: Workload Pesado / Rede Lenta
 Configuração: Workload=50 escritas/ciclo | Rede=50 pgs/ciclo
 Dirty): 974
-[Fase 3 - Iter 2] Páginas modificadas (Dirty): 503
-[Fase 3 - Iter 3] Páginas modificadas (Dirty): 305
-[Fase 3 - Iter 4] Páginas modificadas (Dirty): 175
-[Fase 3 - Iter 5] Páginas modificadas (Dirty): 91
-[Fase 3 - Iter 6] Páginas modificadas (Dirty): 29
-[Fase 3 - Iter 7] Páginas modificadas (Dirty): 0
+[Fase 3 - Iter 1] Páginas modificadas (Dirty): 503
+[Fase 3 - Iter 2] Páginas modificadas (Dirty): 305
+[Fase 3 - Iter 3] Páginas modificadas (Dirty): 175
+[Fase 3 - Iter 4] Páginas modificadas (Dirty): 91
+[Fase 3 - Iter 5] Páginas modificadas (Dirty): 29
+[Fase 3 - Iter 6] Páginas modificadas (Dirty): 0
    -> Convergência atingida (<= 10).
 [Fase 4] Stop-and-Copy (Downtime)...
    -> Enviando últimas 0 páginas.
@@ -50,7 +50,7 @@ Dirty): 974
 [Hipervisor @ Host-Origem] VM App-Server removida.
 
 ============================================================
-MIGRAÇÃO FINALIZADA. Downtime: 0.00ms. Total Iterações: 7
+MIGRAÇÃO FINALIZADA. Downtime: 0.00ms. Total Iterações: 6
 ============================================================
 >> Resultado: VM migrada com sucesso para Host-Destino
 
@@ -66,7 +66,7 @@ RESUMO DOS RESULTADOS
     },
     {
         "downtime": 0.0,
-        "iteracoes": 7,
+        "iteracoes": 6,
         "cenario": "Workload Pesado / Rede Lenta",
         "sucesso": true
     }
