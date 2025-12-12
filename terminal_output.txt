@@ -1,0 +1,32 @@
+(venv) PS D:\IFCE\2025.2_SO\LiveMigrationSimulation> python main.py 
+
+>>> SIMULAÇÃO DE LIVE MIGRATION <<<
+[Hardware] Host Host-A iniciado. Total Páginas: 32768
+[Hardware] Host Host-B iniciado. Total Páginas: 32768
+[VM] Database-Server criada. Memória: 16 MB (4096 páginas).
+[Hipervisor @ Host-A] Registrando VM Database-Server [ATIVO]...     
+
+[Workload] Aquecendo caches...
+
+============================================================        
+INICIANDO LIVE MIGRATION: Database-Server
+Origem: Host-A | Destino: Host-B
+============================================================        
+[Fase 1] Reservando recursos no destino (Handshake)...
+[Hipervisor @ Host-B] Registrando VM Database-Server [PASSIVO (Reserva)]...
+[Fase 2] Bulk Copy & Ativação do Dirty Tracking...
+[Hipervisor @ Host-A] ATIVANDO Dirty Tracking (Write-Protect) na VM Database-Server.
+[Fase 3 - Iter 1] Páginas modificadas (Dirty): 676
+[Fase 3 - Iter 2] Páginas modificadas (Dirty): 117
+[Fase 3 - Iter 3] Páginas modificadas (Dirty): 17
+[Fase 3 - Iter 4] Páginas modificadas (Dirty): 0
+   -> Convergência atingida (<= 10).
+[Fase 4] Stop-and-Copy (Downtime)...
+   -> Enviando últimas 0 páginas.
+   -> VM retomada no Host-B.
+[Hipervisor @ Host-A] VM Database-Server removida.
+
+============================================================        
+MIGRAÇÃO FINALIZADA. Downtime: 0.00ms. Iterações: 4
+============================================================        
+(venv) PS D:\IFCE\2025.2_SO\LiveMigrationSimulation> 
